@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Invitación · Elote Nocturno · Pase Especial 🌙🌽</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="fondo-dinamico"></div>
+  
+  <div class="card" id="app">
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step active" data-step="1">🌽</div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">📍</div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">⏰</div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4">🎫</div>
+    </div>
+
+    <!-- PANEL 1: Pregunta principal -->
+    <div id="step1" class="step-panel active">
+      <div class="elote-banner">
+        <div class="elote-bailarin">🌽</div>
+        <div class="elote-bailarin delay-1">✨</div>
+        <div class="elote-bailarin delay-2">🌙</div>
+      </div>
+      <h1>¿Quieres ir a comer<br>un elote conmigo?</h1>
+      <div class="sub">elotes preparados con mucho amor bajo la luna 🌙</div>
+      <div id="contadorIntentos" class="contador-intentos oculto"></div>
+      <div class="buttons-main">
+        <button class="btn btn-si" id="btnSi">
+          <span class="btn-icon">😋</span>
+          <span>SÍ, quiero elote</span>
+        </button>
+        <button class="btn btn-no" id="btnNo">
+          <span class="btn-icon">😔</span>
+          <span>No, gracias</span>
+        </button>
+      </div>
+      <div class="frase-aleatoria" id="fraseAleatoria">🌽 ¡Una cita especial te espera!</div>
+    </div>
+
+    <!-- PANEL 2: Selección de lugar -->
+    <div id="step2" class="step-panel">
+      <div class="step-header">
+        <div class="step-emoji-rotating">📍</div>
+        <h2>¿Dónde nos vemos?</h2>
+        <p>Elige el lugar más especial para ti</p>
+      </div>
+      <div class="opciones-grid" id="lugaresContainer"></div>
+      <div class="step-buttons">
+        <button class="btn-back" id="backFromLugar"><span>←</span> Atrás</button>
+        <button class="btn-next" id="nextFromLugar" disabled>Siguiente <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Selección de hora -->
+    <div id="step3" class="step-panel">
+      <div class="step-header">
+        <div class="step-emoji-rotating">⏰</div>
+        <h2>¿A qué hora nos vemos?</h2>
+        <p>Elote nocturno de 4:00 PM a 12:00 AM</p>
+      </div>
+      <div class="hora-selector">
+        <select id="selectHora" class="hora-select-big"></select>
+      </div>
+      <div class="mensaje-horario" id="mensajeHorario">🌙 La noche nos espera...</div>
+      <div class="step-buttons">
+        <button class="btn-back" id="backFromHora"><span>←</span> Atrás</button>
+        <button class="btn-next" id="nextFromHora">Siguiente <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- PANEL 4: Confirmación y boleto -->
+    <div id="step4" class="step-panel">
+      <div class="step-header">
+        <div class="step-emoji-rotating">🎫</div>
+        <h2>¡Casi listo!</h2>
+        <p>Confirma los detalles y obtén tu pase</p>
+      </div>
+      <div class="resumen-cita" id="resumenCita">
+        <div class="resumen-item">
+          <div class="resumen-icon">📍</div>
+          <div class="resumen-info">
+            <span class="resumen-label">Lugar</span>
+            <span id="resumenLugar" class="resumen-valor">-</span>
+          </div>
+        </div>
+        <div class="resumen-item">
+          <div class="resumen-icon">⏰</div>
+          <div class="resumen-info">
+            <span class="resumen-label">Hora</span>
+            <span id="resumenHora" class="resumen-valor">-</span>
+          </div>
+        </div>
+      </div>
+      <div class="step-buttons">
+        <button class="btn-back" id="backFromConfirm"><span>←</span> Atrás</button>
+        <button class="btn-confirmar" id="confirmarCita">✅ Confirmar cita</button>
+      </div>
+    </div>
+
+    <!-- Mensaje final con boleto descargable -->
+    <div id="mensajeFinal" class="mensaje-final oculto">
+      <div class="corazones-flotantes">💛💚🧡💛</div>
+      
+      <!-- BOLETO GENERADO -->
+      <div class="boleto-container">
+        <div id="boletoParaDescargar" class="boleto-cine">
+          <div class="boleto-perforacion"></div>
+          <div class="boleto-cortesia">✨ PASE ESPECIAL ✨</div>
+          <div class="boleto-icono">🌽</div>
+          <div class="boleto-titulo">CITA DEL ELOTE NOCTURNO</div>
+          <div class="boleto-info">
+            <div class="boleto-fila">
+              <span class="boleto-etiqueta">📍 LUGAR:</span>
+              <span class="boleto-dato" id="boletoLugar">-</span>
+            </div>
+            <div class="boleto-fila">
+              <span class="boleto-etiqueta">⏰ HORA:</span>
+              <span class="boleto-dato" id="boletoHora">-</span>
+            </div>
+            <div class="boleto-fila">
+              <span class="boleto-etiqueta">📅 FECHA:</span>
+              <span class="boleto-dato" id="boletoFecha">-</span>
+            </div>
+            <div class="boleto-fila">
+              <span class="boleto-etiqueta">🎟️ INVITADA:</span>
+              <span class="boleto-dato">PERSONA ESPECIAL</span>
+            </div>
+          </div>
+          <div class="boleto-codigo">
+            <span id="boletoCodigo">ELOTE-</span>
+          </div>
+          <div class="boleto-footer">🌙 Elote + Luna + Compañía = Momento perfecto 🌽</div>
+          <div class="boleto-perforacion-bottom"></div>
+        </div>
+      </div>
+
+      <div class="acciones-boleto">
+        <button class="btn-descargar" id="btnDescargarBoleto">
+          🎫 Descargar mi boleto
+        </button>
+      </div>
+
+      <div id="mensajeRespuesta" class="respuesta-final"></div>
+      <button class="btn-reiniciar" id="reiniciarBtn">🌽 Hacer otra invitación</button>
+    </div>
+
+    <footer>🌽 Elote nunca falla · Hecho con mucho cariño · 🌙 noches de elote</footer>
+  </div>
+
+  <canvas id="confettiCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000;"></canvas>
+  
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
